@@ -12,7 +12,6 @@ type SearchApiResponse = {
     id: string;
     name: string;
     slug: string;
-    logoUrl?: string | null;
     _count?: { experiences: number };
   }>;
   roles: Array<{

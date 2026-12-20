@@ -18,7 +18,6 @@ interface ExperienceRowProps {
     verdict: "selected" | "rejected" | "not_disclosed" | null | undefined;
     company: {
       name: string;
-      logoUrl: string | null;
     };
     rounds: Array<{
       id: string;

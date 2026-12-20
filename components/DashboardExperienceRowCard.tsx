@@ -16,7 +16,6 @@ export type DashboardExperienceRow = {
   rounds: Array<unknown>;
   company: {
     name: string;
-    logoUrl: string | null;
   };
 };
 

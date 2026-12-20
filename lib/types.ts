@@ -9,7 +9,7 @@ export type Experience = {
     verdict: Verdict | null;
     isAnonymous: boolean;
     author?: { id?: string; name?: string | null; email?: string; degree?: string | null; graduationYear?: number | null } | null;
-    company: { name: string; slug: string; logoUrl: string | null };
+    company: { name: string; slug: string; domain: string | null };
     rounds: Array<{ roundType: string; roundNumber?: number }>;
     experienceSkills?: Array<{ skill: { id: string; name: string } }>;
     createdAt?: Date;

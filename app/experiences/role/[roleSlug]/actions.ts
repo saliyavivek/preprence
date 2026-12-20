@@ -57,7 +57,7 @@ const getCachedRoleExperiencePageData = unstable_cache(async (
                 company: {
                     select: {
                         name: true,
-                        logoUrl: true,
+                        domain: true,
                     },
                 },
 
