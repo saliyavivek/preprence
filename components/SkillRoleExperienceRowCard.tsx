@@ -5,7 +5,7 @@ import { CompanyMarkMedium } from "@/components/CompanyMark";
 
 type SkillRoleExperience = {
   id: string;
-  company: { name: string; logoUrl?: string | null };
+  company: { name: string };
   roleName?: string | null;
   timing?: string | null;
   degree?: string | null;

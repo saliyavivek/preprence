@@ -1,8 +1,8 @@
-import Image from "next/image";
+import { CompanyLogo } from "./CompanyLogo";
 
 type CompanyLike = {
+  domain?: string | null;
   name: string;
-  logoUrl?: string | null;
 };
 
 function getInitials(name: string, length: number) {
@@ -31,15 +31,14 @@ function CompanyMarkBase({
 
   return (
     <span className={className}>
-      {company.logoUrl ? (
+      {company.domain ? (
         <span className="flex size-full items-center justify-center">
-          <Image
-            src={company.logoUrl}
-            alt={`${company.name} logo`}
+          <CompanyLogo
+            domain={company.domain}
+            name={company.name}
+            className={imageClassName}
             width={120}
             height={120}
-            className={imageClassName}
-            unoptimized
           />
         </span>
       ) : (

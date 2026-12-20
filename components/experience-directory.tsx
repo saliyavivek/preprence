@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowDown01Icon, ArrowRight02Icon, Building01Icon, Edit02Icon, People } from "@hugeicons/core-free-icons";
 import type { Experience } from "@/lib/types";
 import { NormalExperienceRowCard } from "@/components/NormalExperienceRowCard";
+import { CompanyLogo } from "./CompanyLogo";
 
 type Company = {
   name: string;
   slug: string;
-  logoUrl: string | null;
+  width?: number;
+  height?: number;
+  domain?: string | null;
 };
 
 export function PopularCompanyItem({ company }: { company: Company }) {
@@ -28,14 +30,13 @@ export function PopularCompanyItem({ company }: { company: Company }) {
       href={`/companies/${company.slug}`}
       className="text-sm hover:text-primary flex gap-4 items-center"
     >
-      {company.logoUrl ? (
-        <Image
-          src={company.logoUrl}
-          alt={`${company.name} logo`}
+      {company.domain ? (
+        <CompanyLogo
+          domain={company.domain}
+          name={company.name}
+          className="w-12 h-12 rounded-lg border object-contain"
           width={48}
           height={48}
-          className="w-12 h-12 rounded-lg border object-contain"
-          unoptimized
         />
       ) : (
         <div className="flex h-12 w-12 items-center justify-center rounded-lg border bg-muted text-sm font-semibold text-foreground">{initials}</div>

@@ -45,7 +45,7 @@ const getCachedSkillExperiencePageData = unstable_cache(async (
                     select: { degree: true, graduationYear: true },
                 },
                 company: {
-                    select: { name: true, logoUrl: true },
+                    select: { name: true, domain: true },
                 },
                 rounds: {
                     select: { roundType: true },

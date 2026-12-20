@@ -82,7 +82,7 @@ export async function createExperience(formData: FormData): Promise<void> {
         const normalizedInput = normalizeCompanyName(companyName ?? "");
         if (!normalizedInput) throw new Error("Please select or enter a company.");
 
-        const existingCompanies = await transaction.company.findMany({ select: { id: true, name: true, slug: true, logoUrl: true } });
+        const existingCompanies = await transaction.company.findMany({ select: { id: true, name: true, slug: true, domain: true } });
         const exactCompany = existingCompanies.find((existing) => normalizeCompanyName(existing.name) === normalizedInput);
         if (exactCompany) return exactCompany;
 
